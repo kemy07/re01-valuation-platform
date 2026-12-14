@@ -1,0 +1,18 @@
+{
+  "name": "منظومة التقييم العقاري الذكي — RE-01",
+  "short_name": "التقييم الذكي",
+  "description": "منصة وزارة المالية وبوابة المواطن والمفتش الميداني للتقييم العقاري الاسترشادي ثلاثي الأبعاد",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0b1320",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

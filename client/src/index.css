@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+/* ============================================================================
+ * RE-01 CALM EXECUTIVE DESIGN SYSTEM v5.0
+ * Philosophy: Minimalist Sovereign GovTech (Linear / Stripe / Apple Maps craft)
+ * - Disciplined neutral graphite surfaces + 1px hairline separation
+ * - Single Emerald accent (#10B981 / #059669) + restrained Gold for key metrics
+ * - Generous whitespace, crisp readable typography, zero "box-in-box" clutter
+ * ============================================================================ */
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #090c11;
+  --bg-surface: #11161f;
+  --bg-surface-solid: #11161f;
+  --bg-elevated: #171e2b;
+  --bg-input: #0d121a;
+  --bg-sidebar: #0c1017;
+  --bg-header: rgba(9, 12, 17, 0.88);
+  --bg-glass-float: rgba(13, 18, 26, 0.9);
+
+  --text-main: #f3f6fa;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8a97ab;
+  --sidebar-text: #f3f6fa;
+  --sidebar-muted: #8a97ab;
+
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --border-focus: rgba(16, 185, 129, 0.55);
+
+  --accent-primary: #10b981;
+  --accent-primary-hover: #059669;
+  --accent-primary-soft: rgba(16, 185, 129, 0.12);
+  --accent-gold: #d4a853;
+  --accent-gold-soft: rgba(212, 168, 83, 0.12);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  --shadow-glow-primary: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #f7f8fa;
+  --bg-surface: #ffffff;
+  --bg-surface-solid: #ffffff;
+  --bg-elevated: #f1f4f8;
+  --bg-input: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-glass-float: rgba(255, 255, 255, 0.95);
+
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --sidebar-text: #0f172a;
+  --sidebar-muted: #64748b;
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --border-focus: rgba(5, 122, 85, 0.45);
+
+  --accent-primary: #057a55;
+  --accent-primary-hover: #046c4e;
+  --accent-primary-soft: rgba(5, 122, 85, 0.09);
+  --accent-gold: #a66f12;
+  --accent-gold-soft: rgba(180, 123, 26, 0.1);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
+  --shadow-glow-primary: 0 1px 2px rgba(5, 122, 85, 0.2);
+}
+
+/* ================= BASE TYPOGRAPHY & CANVAS ================= */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  line-height: 1.55;
+}
+
+body {
+  transition: background-color 0.22s ease, color 0.18s ease;
+}
+
+/* ================= BIDI ISOLATION & TABULAR NUMERALS ================= */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bidi-num,
+.bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ================= CALM FLAT EXECUTIVE SURFACES ================= */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease;
+}
+
+.elevated-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.modal-surface {
+  background: var(--bg-surface-solid);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
+}
+
+.glass-floating {
+  background: var(--bg-glass-float);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(14px);
+}
+
+.glass-hud {
+  background: rgba(10, 15, 24, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.kpi-glass {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease;
+}
+
+.kpi-glass:hover,
+.hover-lift:hover {
+  border-color: var(--border-strong);
+}
+
+.sidebar-shell {
+  background: var(--bg-sidebar);
+  color: var(--sidebar-text);
+  border-inline-end: 1px solid var(--border-subtle);
+}
+
+.topbar-shell {
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+}
+
+.seg-track {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Clean Solid Primary Button (Zero flashy gradients/glare) */
+.btn-sovereign {
+  background: var(--accent-primary);
+  color: #ffffff !important;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-glow-primary);
+  transition: background-color 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
+}
+
+.btn-sovereign:hover {
+  background: var(--accent-primary-hover);
+}
+
+.btn-sovereign:active {
+  transform: scale(0.99);
+}
+
+/* Subtle Gold Active Pill */
+.btn-gold {
+  background: #b7841e;
+  color: #ffffff !important;
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease;
+}
+
+.btn-gold:hover {
+  background: #9f7016;
+}
+
+/* ================= CLEAN UNIFORM FORM CONTROLS ================= */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+select {
+  height: 2.5rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+select option {
+  background-color: var(--bg-surface-solid);
+  color: var(--text-main);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+}
+
+:root[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea {
+  background-color: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+/* ================= CLEAN VERDICT & SUBTLE SPECTRUM ================= */
+.verdict-hero-emerald {
+  background: var(--bg-surface);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.verdict-hero-gold {
+  background: var(--bg-surface);
+  border: 1px solid rgba(212, 168, 83, 0.28);
+}
+
+.sovereign-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.spectrum-rail {
+  position: relative;
+  height: 5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.85), rgba(16, 185, 129, 0.25));
+}
+
+/* ================= WCAG AAA LIGHT MODE CONTRAST GUARDS ================= */
+:root[data-theme="light"] .text-teal-300,
+:root[data-theme="light"] .text-teal-400,
+:root[data-theme="light"] .text-emerald-300,
+:root[data-theme="light"] .text-emerald-400 {
+  color: #046c4e !important;
+}
+
+:root[data-theme="light"] .text-amber-300,
+:root[data-theme="light"] .text-amber-400 {
+  color: #9a5b08 !important;
+}
+
+:root[data-theme="light"] .text-sky-300,
+:root[data-theme="light"] .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+:root[data-theme="light"] .text-red-300,
+:root[data-theme="light"] .text-red-400,
+:root[data-theme="light"] .text-rose-400 {
+  color: #be123c !important;
+}
+
+:root[data-theme="light"] .text-violet-300,
+:root[data-theme="light"] .text-violet-400,
+:root[data-theme="light"] .text-purple-300,
+:root[data-theme="light"] .text-purple-400 {
+  color: #6d28d9 !important;
+}
+
+:root[data-theme="light"] .text-slate-200,
+:root[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+:root[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] .bg-slate-900:not([data-dark-frame="true"]),
+:root[data-theme="light"] .bg-slate-950:not([data-dark-frame="true"]),
+:root[data-theme="light"] .bg-slate-800:not([data-dark-frame="true"]),
+:root[data-theme="light"] [class*="bg-slate-900/"]:not([data-dark-frame="true"]),
+:root[data-theme="light"] [class*="bg-slate-800/"]:not([data-dark-frame="true"]) {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+:root[data-theme="light"] [data-dark-frame="true"] {
+  background-color: #0c111a !important;
+  color: #e2e8f0 !important;
+}
+
+/* ================= SUBTLE MOTION ================= */
+@keyframes stageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-stage-enter {
+  animation: stageEnter 0.22s var(--spring-ease) both;
+}
+
+.anim-modal-pop {
+  animation: modalPop 0.2s var(--spring-ease) both;
+}
+
+.anim-sheet-enter {
+  animation: stageEnter 0.2s var(--spring-ease) both;
+}
+
+.anim-stagger {
+  animation: stageEnter 0.24s var(--spring-ease) both;
+  animation-delay: calc(var(--stagger-idx, 0) * 30ms);
+}
+
+.anim-float {
+  /* Intentionally calm and stationary in v5.0 executive design */
+}
+
+/* ================= SCROLLBARS & MAPLIBRE ================= */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-float) !important;
+  border: 1px solid var(--border-strong) !important;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+  opacity: 0.6;
+}
+
+/* ================= SEAMLESS BILINGUAL LTR SYMMETRY ================= */
+[dir="ltr"] body {
+  font-family: "Inter", "Segoe UI", "Cairo", sans-serif;
+}
+[dir="ltr"] table.text-right,
+[dir="ltr"] .text-right {
+  text-align: left !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage-enter,
+  .anim-modal-pop,
+  .anim-sheet-enter,
+  .anim-stagger {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ================= OFFICIAL FRA 191 PRINT STYLESHEET ================= */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-report {
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

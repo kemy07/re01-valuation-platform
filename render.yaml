@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: re01-mof-valuation
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: RE01_JWT_SECRET
+        generateValue: true
+      - key: RE01_DB_PATH
+        value: /app/data/re01_valuation.sqlite
