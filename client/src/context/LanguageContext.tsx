@@ -32,8 +32,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.title =
       lang === 'en'
-        ? 'RE-01 Smart Real Estate Valuation — Ministry of Finance (G2G)'
-        : 'منظومة التقييم العقاري الذكي — RE-01 | منصة وزارة المالية';
+        ? 'Raqeeb Real Estate Valuation (RE-01) — Ministry of Finance (G2G)'
+        : 'منظومة رقيب للتقييم العقاري — RE-01 | منصة وزارة المالية';
     try {
       localStorage.setItem('re01_lang', lang);
     } catch {

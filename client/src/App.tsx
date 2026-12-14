@@ -117,7 +117,7 @@ function AuthenticatedShell() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#070e1a] text-slate-200 flex items-center justify-center text-sm font-bold">
-        جاري تهيئة منظومة التقييم العقاري الذكي (RE-01)...
+        جاري تهيئة منظومة رقيب للتقييم العقاري (RE-01)...
       </div>
     );
   }

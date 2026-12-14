@@ -103,7 +103,7 @@ export function Layout({
             <MinistryRe01Crest className="w-8 h-8 shrink-0" />
             <div className="min-w-0">
               <div className="text-[13.5px] font-extrabold text-[var(--text-main)] leading-tight truncate">
-                {t('التقييم العقاري', 'RE-01 Valuation')}
+                {t('رقيب للتقييم العقاري', 'Raqeeb RE-01')}
               </div>
               <div className="text-[11px] text-[var(--text-muted)] font-semibold truncate">
                 {t('وزارة المالية · G2G', 'Ministry of Finance')}

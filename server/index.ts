@@ -88,13 +88,13 @@ if (isMain) {
       JSON.stringify({
         type: 'CONNECTED',
         timestamp: new Date().toISOString(),
-        payload: { message: 'متصل بالبث اللحظي لمنظومة التقييم العقاري الذكي (RE-01)' },
+        payload: { message: 'متصل بالبث اللحظي لمنظومة رقيب للتقييم العقاري (RE-01)' },
       })
     );
   });
 
   const HOST = process.env.HOST || (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1');
   server.listen(PORT, HOST, () => {
-    console.log(`[RE-01] Smart Real Estate Valuation Platform listening on http://${HOST}:${PORT}`);
+    console.log(`[RE-01] Raqeeb Real Estate Valuation Platform listening on http://${HOST}:${PORT}`);
   });
 }

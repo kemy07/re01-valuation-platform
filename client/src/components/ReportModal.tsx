@@ -155,7 +155,7 @@ export function ReportModal({
             <div>
               <h3 className="font-extrabold text-sm">مسودة التقرير الرسمي (18 بندًا — معيار 106 من قرار 191 لسنة 2026)</h3>
               <p className="text-xs text-[var(--text-muted)] m-0">
-                رقم البطاقة: {valuationId} · إصدار معاملات الوزارة #{settingsVersion}
+                منظومة رقيب للتقييم العقاري · رقم البطاقة: {valuationId} · إصدار معاملات الوزارة #{settingsVersion}
               </p>
             </div>
           </div>

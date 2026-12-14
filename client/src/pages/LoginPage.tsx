@@ -128,7 +128,7 @@ export function LoginPage() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-main)] leading-tight tracking-tight m-0">
-            {t('منظومة التقييم العقاري الذكي', 'Smart Real Estate Valuation Platform')}
+            {t('منظومة رقيب للتقييم العقاري', 'Raqeeb Real Estate Valuation')}
           </h1>
 
           <p className="text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed m-0 max-w-lg">

@@ -1247,7 +1247,7 @@ export function evaluatePropertyFRA191(params: {
   const cleanBasisDetail = basisEffectNote.replace(/^[^:]+:\s*/, '');
 
   const report18: Array<{ number: number; title: string; standard_ref: string; content: string }> = [
-    { number: 1, title: 'نطاق العمل', standard_ref: 'معيار 101 ص 19', content: `تقييم استرشادي بغرض «${normalizedScope.purpose}» ضمن المسار الرسمي لمنظومة التقييم العقاري الذكي.` },
+    { number: 1, title: 'نطاق العمل', standard_ref: 'معيار 101 ص 19', content: `تقييم استرشادي بغرض «${normalizedScope.purpose}» ضمن المسار الرسمي لمنظومة رقيب للتقييم العقاري.` },
     { number: 2, title: 'الأصل محل التقييم وحقوقه', standard_ref: 'معيار 101 و410 و106', content: `${input.property_type} (${input.usage}) بمساحة ${input.area_m2} م² في ${zoneRow.name} — ${zoneRow.city}، ${floorLabelAr}، تشطيب ${input.finishing}، سنة بناء ${input.year_built}. طبيعة الحقوق والحيازة: «${normalizedScope.property_rights}».` },
     { number: 3, title: 'هوية المقيم المرخص', standard_ref: 'معيار 106 · 30-6', content: appraiserDisplay },
     { number: 4, title: 'العميل / الجهة الطالبة', standard_ref: 'معيار 106 · 30-6', content: normalizedScope.intended_users },

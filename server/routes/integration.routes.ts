@@ -629,7 +629,7 @@ export function createIntegrationRouter(db: DatabaseSync): Router {
     res.json({
       openapi: '3.0.3',
       info: {
-        title: 'Unified Valuation API — منظومة التقييم العقاري الذكي (RE-01)',
+        title: 'Unified Valuation API — منظومة رقيب للتقييم العقاري (RE-01)',
         version: '2.0.0',
         description:
           'واجهة برمجة موحّدة لربط الجهات التابعة لوزارة المالية (الضرائب العقارية TAX-02، الهيئة العامة للخدمات الحكومية، أجهزة المدن الجديدة، بوابة وزارة المالية) مع دعم البث المكاني BBOX والمعايرة الدولية IAAO.',
